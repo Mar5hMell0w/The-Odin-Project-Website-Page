@@ -1,0 +1,257 @@
+:root {
+	--bg-color: #f9f9f9;
+	--text-colot: #333;
+	--primary-color: #597d5a; /* A shade of green for the button */
+	--border-color: #e5e7eb;
+	--error-color: #a01010; /* Red for error borders */
+	--input-focus-color: #0b93d4; /* Blue for focus */
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	font-family: sans-serif; /* Use a common sans-serif font */
+}
+
+html, body {
+	height: 100%;
+}
+
+/* --- Main Layout --- */
+.container {
+	display: flex; /* Enables the two-column layout */
+	height: 100vh; /* Make the container take up the full viewport height */
+	min-height: 800px; /* Ensure it looks good on smaller screens if necessary */
+	background-color: var(--bg-color);
+}
+
+/* --- Left Panel (Branding) --- */
+.left-panel {
+	width: 35%; /* Adjust as needed, e.g. 30% or 40% */
+	background-image: url(../images/halie-west-25xggax4bSA-unsplash.jpg);
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	justify-content: space-between; /* Pushes the logo to the top-center and credit to the bottom */
+	align-items: center;
+	padding: 200px;
+	position: relative; /* For absolute positioning of the logo/credit if needed */
+}
+
+.logo-area {
+	/* To visually separate the logo from the ferns */
+	height: 6px;
+	width: 100%;
+	background-color: rgba(0, 0, 0, 0.4); /* Optional semi-transparent overlay behind the logo */
+	padding-top: 24vh;
+	margin-top: -59vh; /* Position the logo high up */
+	position: absolute;
+	left: 0;
+	right: 35;
+	box-sizing: content-box;
+	/* You may need to style thew actual .logo image/svg here */
+}
+
+.logo {
+	width: 15vh; /* Example size */
+	height: auto;
+	position: absolute;
+	left: 20%;
+	margin-top: -21vh;
+	filter: invert(-1); /* Example to make a dark logo white on the dark background*/
+}
+
+@font-face {
+	font-family: 'Norse Bold Display';
+	src: url(../presented/css/fonts/Norsebold.otf);
+	font-weight: normal;
+	font-style: normal;
+}
+
+.logo-title {
+	font-family: 'Norse Bold Display', sans-serif;
+	position: absolute;
+	display: flex;
+	font-size: 90px;
+	filter: invert(1);
+	left: 40%;
+	top: 25px;
+}
+
+.photo-credit {
+	color: var(--bg-color);
+	font-size: 0.8em;
+	margin-left: -65px;
+	white-space: nowrap;
+	align-self: end; /* Align to the bottom-left */
+	margin-bottom: -185px;
+}
+
+.photo-credit a {
+	color: white;
+}
+
+/* --- Right Panel (Form) --- */
+.right-panel {
+	width: 65%; /* The remaining width */
+	display: flex;
+	flex-direction: column;
+	justify-content: center; /* Center content vertically */
+	background-color: white; /* The force area background is white */
+}
+
+/* Content Sections Padding */
+.intro-text,
+.form-section,
+.action-area {
+	padding-left: 100px; /* Consistent left margin from the edge */
+	padding-right: 50px;
+}
+
+/* Additional Vertical Spacing between Sections */
+.intro-text {
+	flex-grow: 1; /* Pushes content down slightly */
+	padding-top: 15vh;
+}
+
+.intro-text p:first-child {
+	font-weight: bold;
+	max-width: 600px;
+	margin-bottom: 20px;
+}
+
+.intro-text p:last-child {
+	font-weight: bold;
+	margin-bottom: 40px;
+}
+
+.form-section {
+	box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4); /* Subtle shadow around the form inputs */
+	padding-top: 20px;
+	padding-bottom: 30px;
+}
+
+/* --- Form Styling --- */
+.sign-up-form {
+	margin-top: 20px;
+}
+
+.form-row-group {
+	display: flex; /* Arranges the two input rows side-by-side */
+	gap: 20px; /* Space between the two form-rows */
+	margin-bottom: 15px; /* Space between the row groups */
+	max-width: 800px; /* Limit the width of the form */
+}
+
+.form-row {
+	display: flex;
+	flex-direction: column;
+	flex: 1; /* Makes the rows take equal width */
+}
+
+.form-row label {
+	text-transform: uppercase;
+	font-size: 0.7em;
+	font-weight: bold;
+	color: #666;
+	margin-bottom: 3px;
+}
+
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row input[type="tel"],
+.form-row input[type="password"] {
+	padding: 8px 10px;
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	font-size: 1em;
+	transition: border-color 0.3s;
+}
+
+.form-row input:focus {
+	outline: none;
+	border-color: var(--input-focus-color);
+	box-shadow: 0 0 5px rgba(11, 147, 212, 0.5);
+}
+
+/* Styling for error fields (the red border in the large) */
+.form-row input.error-field {
+	border-color: var(--error-color);
+}
+
+/* --- Action Area (Button and Log In) --- */
+.action-area {
+	padding-top: 30px;
+	padding-bottom: 30px;
+	flex-grow: 1; /* Pushes the form and intro up */
+}
+
+.create-account-button {
+	background-color: var(--primary-color);
+	color: white;
+	padding: 12px 30px;
+	border: none;
+	border-radius: 8px;
+	font-size: 1.1em;
+	font-weight: bold;
+	cursor: pointer;
+	box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+	margin-bottom: 20px;
+	transition: background-color 0.3s;
+}
+
+.create-account-button:hover {
+	background-color: #436444; /* Slightly darker shade on hover */
+}
+
+.login-prompt a {
+	color: var(--primary-color);
+	text-decoration: none;
+	font-weight: bold;
+}
+
+.login-prompt a:hover {
+	text-decoration: underline;
+}
+
+/* Media Query for smaller screens (e.g. mobile) */
+@media (max-width: 768px) {
+	.container {
+		flex-direction: column; /* Stacks the column vertically */
+		height: auto;
+	}
+
+	.left-panel {
+		width: 100%;
+		height: 200px; /* Shorter height for mobile */
+		/* Re-positioning for mobile layout */
+		justify-content: center;
+		align-items: center;
+	}
+
+	.logo-area {
+		margin-top: 10px;
+	}
+
+	.photo-credit {
+		display: none; /* Hide credit on small screens if cluttering*/
+	}
+
+	.right-panel {
+		width: 100%;
+		padding-top: 20px;
+	}
+
+	.intro-text,
+	.form-section,
+	.action-area {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+
+	.form-row-group {
+		flex-direction: column; /* Stack input fields vertically on mobile */
+		gap: 0;
+	}
+}
